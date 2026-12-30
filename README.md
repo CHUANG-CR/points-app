@@ -15,7 +15,6 @@
 ## 執行指令
 
 ```powershell
-cd "C:\Users\STUST\Downloads\期末專案\drink_points_app"
 flutter pub get
 flutter test
 flutter run -d chrome
