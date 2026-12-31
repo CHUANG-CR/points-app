@@ -1,0 +1,12 @@
+# Flutter / Dart 執行與建置產生的暫存檔
+.dart_tool/
+.packages
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+
+# 系統與編輯器隱藏檔
+.DS_Store
+.idea/
+.vscode/
+*.iml
