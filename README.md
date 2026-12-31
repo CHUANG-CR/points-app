@@ -43,7 +43,11 @@ points-app/
 
 ## 執行指令
 
-```powershell
+> **前置需求：** 執行前請確認電腦已安裝 [Flutter SDK](https://docs.flutter.dev/get-started/install) 與 Chrome 瀏覽器。
+
+在終端機依序執行以下指令：
+
+```bash
 flutter pub get
 flutter test
 flutter run -d chrome
