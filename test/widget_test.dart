@@ -1,5 +1,5 @@
-import 'package:drink_points_app/main.dart';
-import 'package:drink_points_app/providers/drink_points_provider.dart';
+import 'package:points_app/main.dart';
+import 'package:points_app/providers/points_provider.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -8,9 +8,9 @@ void main() {
     SharedPreferences.setMockInitialValues({});
   });
 
-  group('DrinkPointsProvider 狀態管理與本機存檔測試', () {
+  group('PointsProvider 狀態管理與本機存檔測試', () {
     test('新增消費集點與點數兌換可正確更新點數與歷史紀錄', () {
-      final provider = DrinkPointsProvider();
+      final provider = PointsProvider();
       final initialRecords = provider.consumeRecords.length;
 
       provider.addConsumeRecord(
@@ -32,7 +32,7 @@ void main() {
     });
 
     test('新增店家與集點紀錄可透過 SharedPreferences 持久化還原', () async {
-      final provider1 = DrinkPointsProvider();
+      final provider1 = PointsProvider();
       provider1.addShop(
         name: '測試茶屋',
         branch: '永康店',
@@ -43,7 +43,7 @@ void main() {
       // 等待非同步寫入完成
       await Future<void>.delayed(const Duration(milliseconds: 50));
 
-      final provider2 = DrinkPointsProvider();
+      final provider2 = PointsProvider();
       await provider2.loadFromStorage();
       expect(provider2.allShops.any((s) => s.name == '測試茶屋'), true);
     });

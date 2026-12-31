@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import '../models/drink_shop.dart';
-import '../providers/drink_points_provider.dart';
+import '../models/shop.dart';
+import '../providers/points_provider.dart';
 import 'add_shop_page.dart';
 
 /// 頁面 1：飲品集點店家總覽頁
@@ -13,7 +13,7 @@ class ShopListPage extends StatelessWidget {
     required this.onJumpToRedemption,
   });
 
-  Future<void> _confirmDelete(BuildContext context, DrinkShop shop) async {
+  Future<void> _confirmDelete(BuildContext context, Shop shop) async {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
@@ -32,13 +32,13 @@ class ShopListPage extends StatelessWidget {
       ),
     );
     if (confirmed == true && context.mounted) {
-      context.read<DrinkPointsProvider>().deleteShop(shop.id);
+      context.read<PointsProvider>().deleteShop(shop.id);
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    final provider = context.watch<DrinkPointsProvider>();
+    final provider = context.watch<PointsProvider>();
     final shops = provider.allShops;
 
     return Scaffold(
@@ -150,7 +150,7 @@ class _StatCard extends StatelessWidget {
 }
 
 class _ShopStampCard extends StatelessWidget {
-  final DrinkShop shop;
+  final Shop shop;
   final VoidCallback onJumpToRedemption;
   final VoidCallback onDelete;
 

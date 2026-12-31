@@ -30,7 +30,7 @@ points-app/
 ├── lib/
 │   ├── main.dart                           # 應用程式入口與 Provider 注入
 │   ├── providers/
-│   │   └── drink_points_provider.dart      # 狀態管理與本機存檔邏輯
+│   │   └── points_provider.dart      # 狀態管理與本機存檔邏輯
 │   └── pages/
 │       ├── shop_list_page.dart             # 店家集點卡列表頁
 │       ├── add_shop_page.dart              # 新增店家頁

@@ -1,26 +1,26 @@
 import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import '../models/drink_shop.dart';
+import '../models/shop.dart';
 import '../models/point_record.dart';
 
 /// 集中管理所有「集點店家、消費集點、點數兌換」狀態與本機存檔的 Provider
-class DrinkPointsProvider extends ChangeNotifier {
-  static const String _shopsKey = 'drink_points_shops_v2';
-  static const String _recordsKey = 'drink_points_records_v2';
+class PointsProvider extends ChangeNotifier {
+  static const String _shopsKey = 'points_shops_v2';
+  static const String _recordsKey = 'points_records_v2';
 
-  List<DrinkShop> _shops = _defaultShops();
+  List<Shop> _shops = _defaultShops();
   List<PointRecord> _records = _defaultRecords();
 
   /// 所有飲品店家集點卡
-  List<DrinkShop> get allShops => List<DrinkShop>.unmodifiable(_shops);
+  List<Shop> get allShops => List<Shop>.unmodifiable(_shops);
 
   /// 已達門檻、可立即兌換的店家
-  List<DrinkShop> get redeemableShops =>
+  List<Shop> get redeemableShops =>
       _shops.where((s) => s.isRedeemable).toList();
 
   /// 尚在集點中的店家
-  List<DrinkShop> get collectingShops =>
+  List<Shop> get collectingShops =>
       _shops.where((s) => !s.isRedeemable).toList();
 
   /// 所有消費集點紀錄
@@ -48,9 +48,8 @@ class DrinkPointsProvider extends ChangeNotifier {
 
       if (shopsRaw != null) {
         final list = jsonDecode(shopsRaw) as List<dynamic>;
-        _shops = list
-            .map((e) => DrinkShop.fromJson(e as Map<String, dynamic>))
-            .toList();
+        _shops =
+            list.map((e) => Shop.fromJson(e as Map<String, dynamic>)).toList();
       }
       if (recordsRaw != null) {
         final list = jsonDecode(recordsRaw) as List<dynamic>;
@@ -90,7 +89,7 @@ class DrinkPointsProvider extends ChangeNotifier {
     required String rewardTitle,
   }) {
     _shops.add(
-      DrinkShop(
+      Shop(
         id: 'shop_${DateTime.now().microsecondsSinceEpoch}',
         name: name.trim(),
         branch: branch.trim(),
@@ -175,8 +174,8 @@ class DrinkPointsProvider extends ChangeNotifier {
   }
 
   /// 預設示範店家（學生可直接修改這裡換成自己常去的飲品店）
-  static List<DrinkShop> _defaultShops() => [
-        const DrinkShop(
+  static List<Shop> _defaultShops() => [
+        const Shop(
           id: 'shop_1',
           name: '沐光茶行',
           branch: '南臺永康店',
@@ -184,7 +183,7 @@ class DrinkPointsProvider extends ChangeNotifier {
           goalPoints: 10,
           rewardTitle: '免費兌換 55 元原茶 1 杯',
         ),
-        const DrinkShop(
+        const Shop(
           id: 'shop_2',
           name: '日青咖啡',
           branch: '校門轉角門市',
@@ -192,7 +191,7 @@ class DrinkPointsProvider extends ChangeNotifier {
           goalPoints: 8,
           rewardTitle: '美式或拿鐵折抵 60 元',
         ),
-        const DrinkShop(
+        const Shop(
           id: 'shop_3',
           name: '拾果鮮萃站',
           branch: '中華路二段店',

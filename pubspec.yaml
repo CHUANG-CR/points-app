@@ -1,5 +1,5 @@
-name: drink_points_app
-description: 飲品店家集點卡管理、消費集點紀錄與點數兌換管理系統（Flutter + Provider 精簡版）
+name: points_app
+description: 店家集點卡管理、消費集點紀錄與點數兌換管理系統（Flutter + Provider 精簡版）
 publish_to: 'none'
 version: 1.0.0+1
 

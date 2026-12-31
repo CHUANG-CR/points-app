@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import '../providers/drink_points_provider.dart';
+import '../providers/points_provider.dart';
 
 /// 頁面 2：新增飲品店家集點卡表單頁
 class AddShopPage extends StatefulWidget {
@@ -31,11 +31,12 @@ class _AddShopPageState extends State<AddShopPage> {
   void _save() {
     if (!_formKey.currentState!.validate()) return;
 
-    context.read<DrinkPointsProvider>().addShop(
+    context.read<PointsProvider>().addShop(
           name: _nameController.text,
           branch: _branchController.text,
           goalPoints: int.tryParse(_goalController.text.trim()) ?? 10,
-          initialPoints: int.tryParse(_initialPointsController.text.trim()) ?? 0,
+          initialPoints:
+              int.tryParse(_initialPointsController.text.trim()) ?? 0,
           rewardTitle: _rewardController.text,
         );
 

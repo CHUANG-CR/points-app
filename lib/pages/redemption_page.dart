@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import '../models/drink_shop.dart';
-import '../providers/drink_points_provider.dart';
+import '../models/shop.dart';
+import '../providers/points_provider.dart';
 
 /// 頁面 4：點數兌換管理頁（可兌換獎勵與歷史兌換紀錄）
 class RedemptionPage extends StatelessWidget {
   const RedemptionPage({super.key});
 
-  Future<void> _confirmRedeem(BuildContext context, DrinkShop shop) async {
+  Future<void> _confirmRedeem(BuildContext context, Shop shop) async {
     final noteController = TextEditingController();
     final confirmed = await showDialog<bool>(
       context: context,
@@ -49,7 +49,7 @@ class RedemptionPage extends StatelessWidget {
     );
 
     if (confirmed == true && context.mounted) {
-      final ok = context.read<DrinkPointsProvider>().redeemReward(
+      final ok = context.read<PointsProvider>().redeemReward(
             shop.id,
             note: noteController.text,
           );
@@ -64,7 +64,7 @@ class RedemptionPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final provider = context.watch<DrinkPointsProvider>();
+    final provider = context.watch<PointsProvider>();
     final redeemable = provider.redeemableShops;
     final collecting = provider.collectingShops;
     final history = provider.redeemRecords;

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import '../providers/drink_points_provider.dart';
+import '../providers/points_provider.dart';
 import 'consume_records_page.dart';
 import 'redemption_page.dart';
 import 'shop_list_page.dart';
@@ -18,7 +18,7 @@ class _HomeShellPageState extends State<HomeShellPage> {
 
   @override
   Widget build(BuildContext context) {
-    final redeemableCount = context.watch<DrinkPointsProvider>().redeemableCount;
+    final redeemableCount = context.watch<PointsProvider>().redeemableCount;
 
     final pages = [
       ShopListPage(

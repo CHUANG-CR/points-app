@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import '../models/drink_shop.dart';
-import '../providers/drink_points_provider.dart';
+import '../models/shop.dart';
+import '../providers/points_provider.dart';
 
 /// 頁面 3：消費集點紀錄頁（記錄每次消費金額與獲得點數）
 class ConsumeRecordsPage extends StatelessWidget {
   const ConsumeRecordsPage({super.key});
 
   Future<void> _openAddConsumeSheet(BuildContext context) async {
-    final shops = context.read<DrinkPointsProvider>().allShops;
+    final shops = context.read<PointsProvider>().allShops;
     if (shops.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('請先在「集點店家」新增至少一間店家')),
@@ -50,7 +50,7 @@ class ConsumeRecordsPage extends StatelessWidget {
                   Wrap(
                     spacing: 8,
                     runSpacing: 8,
-                    children: shops.map((DrinkShop shop) {
+                    children: shops.map((Shop shop) {
                       return ChoiceChip(
                         label: Text(shop.name),
                         selected: selectedShopId == shop.id,
@@ -116,7 +116,7 @@ class ConsumeRecordsPage extends StatelessWidget {
                     onPressed: () {
                       final amount =
                           int.tryParse(amountController.text.trim()) ?? 0;
-                      context.read<DrinkPointsProvider>().addConsumeRecord(
+                      context.read<PointsProvider>().addConsumeRecord(
                             shopId: selectedShopId,
                             amount: amount,
                             points: points,
@@ -124,7 +124,8 @@ class ConsumeRecordsPage extends StatelessWidget {
                           );
                       Navigator.of(ctx).pop();
                       ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(content: Text('已記錄消費 NT\$ $amount（+$points 點）')),
+                        SnackBar(
+                            content: Text('已記錄消費 NT\$ $amount（+$points 點）')),
                       );
                     },
                     icon: const Icon(Icons.check_rounded),
@@ -144,7 +145,7 @@ class ConsumeRecordsPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final provider = context.watch<DrinkPointsProvider>();
+    final provider = context.watch<PointsProvider>();
     final records = provider.consumeRecords;
 
     return Scaffold(

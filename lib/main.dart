@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'pages/home_shell_page.dart';
-import 'providers/drink_points_provider.dart';
+import 'providers/points_provider.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -14,7 +14,7 @@ class DrinkPointsApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ChangeNotifierProvider(
-      create: (_) => DrinkPointsProvider()..loadFromStorage(),
+      create: (_) => PointsProvider()..loadFromStorage(),
       child: MaterialApp(
         title: '飲品集點管家',
         debugShowCheckedModeBanner: false,

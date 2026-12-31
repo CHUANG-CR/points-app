@@ -1,5 +1,5 @@
 /// 飲品店家與集點卡資料模型
-class DrinkShop {
+class Shop {
   final String id;
   final String name;
   final String branch;
@@ -7,7 +7,7 @@ class DrinkShop {
   final int goalPoints;
   final String rewardTitle;
 
-  const DrinkShop({
+  const Shop({
     required this.id,
     required this.name,
     required this.branch,
@@ -27,14 +27,14 @@ class DrinkShop {
   double get progress =>
       goalPoints <= 0 ? 0.0 : (currentPoints / goalPoints).clamp(0.0, 1.0);
 
-  DrinkShop copyWith({
+  Shop copyWith({
     String? name,
     String? branch,
     int? currentPoints,
     int? goalPoints,
     String? rewardTitle,
   }) {
-    return DrinkShop(
+    return Shop(
       id: id,
       name: name ?? this.name,
       branch: branch ?? this.branch,
@@ -53,7 +53,7 @@ class DrinkShop {
         'rewardTitle': rewardTitle,
       };
 
-  factory DrinkShop.fromJson(Map<String, dynamic> json) => DrinkShop(
+  factory Shop.fromJson(Map<String, dynamic> json) => Shop(
         id: json['id'] as String,
         name: json['name'] as String,
         branch: (json['branch'] as String?) ?? '',
